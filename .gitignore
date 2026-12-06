@@ -25,3 +25,7 @@ $RECYCLE.BIN/
 # private: has phone number
 resume.md
 .DS_Store
+
+resume.docx
+resume.pdf
+resume-src/
