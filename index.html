@@ -78,7 +78,8 @@
   .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
   .card h3 { font-size: 21px; margin: 0; letter-spacing: -.01em; }
   .meta { font: 12.5px var(--mono); color: var(--muted); }
-  .tagline { color: var(--muted); margin: 0 0 14px; }
+  .tagline { color: var(--muted); margin: 0 0 8px; }
+  .status { font: 12.5px var(--mono); color: var(--accent); margin: 0 0 14px; }
   .card ul { margin: 0 0 16px; padding-left: 18px; }
   .card li { margin: 4px 0; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
@@ -146,7 +147,7 @@
     <h1>I build data platforms and the apps people use on top of them.</h1>
     <p class="lede">
       By day I'm a <strong>software engineer on the Tampa Bay Lightning's data team</strong>: pipelines for player-tracking and ML data, fast analytics dashboards, and cloud infrastructure.
-      Outside work I ship full-stack products, from a music app wired to a Raspberry Pi and two loop pedals to an artist's e-commerce store and tooling that runs AI coding agents in parallel.
+      Outside work I ship full-stack products, from a music app wired to a Raspberry Pi and loop pedals to an artist's e-commerce store and tooling that runs AI coding agents in parallel.
     </p>
     <div class="cta">
       <a class="btn primary" href="#projects">See projects</a>
@@ -176,15 +177,18 @@
           <span class="meta">2022 – now · co-developer</span>
         </div>
         <p class="tagline">File storage built for musicians: Google Drive's organization with SoundCloud's listening experience, plus a hardware path from loop pedal to finished song.</p>
+        <p class="status">Live at audiofiler.io · iOS app with CarPlay on TestFlight</p>
         <ul>
-          <li>Songs, playlists, teams and an owner / editor / viewer sharing model, on the web and as a native iOS app with CarPlay.</li>
-          <li>I built the <b>Raspberry Pi client</b> wired to two Boss RC-505 loopers and a MIDI controller: one button uploads a memory slot, a database-backed job queue "smelts" the loops into stems and a mixed demo, and the song shows up in the app. Audio chimes report status to whoever is standing at the pedals.</li>
-          <li>I built the <b>composition page</b> (timestamped sections with lyrics and chords over a waveform view), keyboard transport controls, and token-based playlist sharing for guests.</li>
+          <li><b>The use case:</b> a band records a song across Boss RC-505 loopers, then has to get up to ten loop tracks off the pedals and into something everyone can hear. I built the Raspberry Pi bridge: one button uploads the slot, a job queue "smelts" the loops into stems and a mixed demo, and the song shows up in the app.</li>
+          <li><b>Designed for the person at the pedals:</b> audio chimes report every stage, so nobody needs a screen. A private page on the band's network previews and names tracks before upload and backs up each looper, and slots are never cleared by default: it only offers to clear the ones already uploaded.</li>
+          <li><b>Practical trade-offs:</b> the Pi runs Python rather than the app's TypeScript because its MIDI libraries are proven on that hardware, and upload reporting is best-effort, so an unreachable server never blocks an upload or its chimes.</li>
+          <li><b>For songwriting:</b> I built the composition page (timestamped sections with lyrics and chords over the waveform), keyboard transport controls, and guest links so a playlist can be shared with someone who has no account.</li>
+          <li>Around it: songs, playlists, teams and owner / editor / viewer sharing, on the web and in the iOS app.</li>
         </ul>
         <div class="tags">
           <span class="tag">TypeScript</span><span class="tag">Bun</span><span class="tag">Hono</span><span class="tag">tRPC</span><span class="tag">Prisma · MySQL</span><span class="tag">React</span><span class="tag">Expo</span><span class="tag">Python</span><span class="tag">Raspberry Pi</span><span class="tag">MIDI</span><span class="tag">GCP</span>
         </div>
-        <div class="links"><span class="private">Private repo · walkthrough on request</span><a href="https://github.com/aambrioso01/audioplayercomponent">Early player component ↗</a></div>
+        <div class="links"><a href="https://audiofiler.io">audiofiler.io ↗</a><span class="private">Private repo · walkthrough on request</span><a href="https://github.com/aambrioso01/audioplayercomponent">Early player component ↗</a></div>
       </article>
 
       <article class="card">
@@ -193,9 +197,11 @@
           <span class="meta">2026 · co-developer</span>
         </div>
         <p class="tagline">Tooling that runs a GitHub-issue workflow with Claude Code agents, so several tickets can move from idea to reviewed pull request at once.</p>
+        <p class="status">Runs the tickets for Audiofiler, Mellow Cherry and Dinner Planner</p>
         <ul>
-          <li>A Claude Code plugin with skills to file, refine, plan, implement and serve tickets; each agent works in its own git worktree and opens its own PR.</li>
-          <li><b>devboard</b>: a local dashboard that shows every issue's stage, launches agent sessions, and flags what they're blocked on. Reachable from a phone over Tailscale; published to GitHub Packages through a tagged CI release.</li>
+          <li><b>The use case:</b> two developers with more tickets than time. A Claude Code plugin files, refines, plans, implements and serves tickets; each agent works in its own git worktree and opens its own PR.</li>
+          <li><b>Humans stay in control:</b> an agent writes no code until a person merges its plan PR, merging is the only approval, and the agent account can't approve its own work or push to main.</li>
+          <li><b>Parallel without collisions:</b> a lock queues agents that need the shared test database. <b>devboard</b>, a local dashboard, shows every ticket's stage, launches agent sessions and flags what's waiting on you, from a phone over Tailscale; it ships to GitHub Packages through a tagged CI release.</li>
           <li><b>web-db-factory</b>: a template repo (Bun + React + Prisma + Postgres) that comes pre-wired for the workflow, with CI and a docs bundle that's checked in tests.</li>
         </ul>
         <div class="tags">
@@ -211,9 +217,10 @@
         </div>
         <p class="tagline">A custom online shop for an independent artist, live in production.</p>
         <ul>
-          <li>Collections, image galleries, cart and Stripe Checkout, a Print Club subscription, digital downloads and a mailing list.</li>
-          <li>Admin area for products, inventory, orders, FAQ, QR codes, and a site palette the artist can recolor live.</li>
-          <li>Inventory is reserved at checkout and restored by Stripe webhooks; CI runs checks and deploys over SSH to a hardened DigitalOcean droplet with TLS.</li>
+          <li><b>The use case:</b> an independent artist needed a shop they could run without a developer. It has collections, image galleries, Stripe Checkout, a Print Club subscription, digital downloads and a mailing list.</li>
+          <li><b>Run by the artist:</b> an admin area for products, stock, orders, FAQ, QR codes and Print Club plans, plus a site palette they can recolor live.</li>
+          <li><b>No overselling:</b> stock is held when checkout starts and put back if the checkout expires or is canceled, so two buyers can't pay for the last print.</li>
+          <li><b>Sized for a small business:</b> shoppers check out as guests, so there are no customer accounts or passwords to protect. It launched on a $4/month server, and database changes are add-only, so any release can be rolled back by redeploying it.</li>
         </ul>
         <div class="tags">
           <span class="tag">TypeScript</span><span class="tag">Hono</span><span class="tag">tRPC</span><span class="tag">Prisma · Postgres</span><span class="tag">React</span><span class="tag">TanStack</span><span class="tag">Stripe</span><span class="tag">Docker</span><span class="tag">DigitalOcean</span>
