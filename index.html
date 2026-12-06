@@ -110,6 +110,9 @@
   .earlier li:last-child { border-bottom: 0; }
   .earlier b { font-weight: 600; }
   .earlier span { color: var(--muted); }
+  .play-btn { margin-left: 10px; padding: 3px 10px; border-radius: 6px; cursor: pointer;
+    font: 12.5px var(--mono); color: var(--ink); background: var(--accent-soft); border: 1px solid var(--line); }
+  .play-btn:hover { border-color: var(--accent); }
 
   footer { padding: 56px 0 72px; border-top: 1px solid var(--line); }
   footer h2 { margin-bottom: 12px; }
@@ -339,7 +342,7 @@
       <li><b>Photoscope (DALL·E)</b><span>React + TypeScript app for generating and editing images with DALL·E 2; Node on Google Cloud Storage, GitHub Actions deploys. (2023)</span></li>
       <li><b><a href="https://github.com/aambrioso01/VagabondSynth1">VagabondSynth ↗</a></b><span>C++ synthesizer plugin built with JUCE and the Maximilian sound library.</span></li>
       <li><b><a href="https://github.com/aambrioso01/calendar-app">Calendar app ↗</a></b><span>FullCalendar.js on ASP.NET, C# and SQL Server.</span></li>
-      <li><b><a href="https://github.com/aambrioso01/tetris">Tetris ↗</a></b><span>Tetris in vanilla JavaScript.</span></li>
+      <li><b><a href="https://github.com/aambrioso01/tetris">Tetris ↗</a></b><span>Tetris in vanilla JavaScript. <button type="button" class="play-btn" id="tetris-play">▶ Play</button></span></li>
     </ul>
   </section>
 
@@ -361,7 +364,7 @@
     <p class="egg-hint">←/→ or A/D move · ↑/E rotate · ↓/S drop · Esc closes</p>
   </div>
 </div>
-<script src="js/easter-egg.js"></script>
+<script src="js/tetris-popup.js"></script>
 <script type="module" src="js/circuit.js"></script>
 </body>
 </html>
