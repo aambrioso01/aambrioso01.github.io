@@ -175,7 +175,7 @@
   <section aria-label="Highlights">
     <canvas class="circuit" aria-hidden="true" data-color="#f2b56b" data-grid="20" data-side="left" data-density="0.8" data-size="0.8" data-speed="120"></canvas>
     <div class="stats">
-      <div class="stat"><b>Minutes → ms</b><span>analytics dashboard load times, via lazy loading and caching</span></div>
+      <div class="stat"><b>Minutes → sub-second</b><span>dashboard queries, via Airflow-refreshed Snowflake tables</span></div>
       <div class="stat"><b>NHL</b><span>tracking, event and ML data in a Medallion architecture</span></div>
       <div class="stat"><b>Web · iOS · Pi</b><span>one music app across browser, CarPlay and loop-pedal hardware</span></div>
       <div class="stat"><b>B.S. CS</b><span>University of Florida, 2021</span></div>
@@ -289,22 +289,23 @@
         <p class="role">Software Engineer (DevOps / Data Platform)</p>
         <h4>Data engineering</h4>
         <ul>
+          <li>Built Airflow pipelines on a 29-DAG Astronomer platform running ~18K Snowflake writes daily, on schedules from 15 seconds to monthly.</li>
+          <li>Engineered a dependency-ordered SQL refresh engine with retries, failed-refresh tracking and unit tests, refreshing analyst-facing tables hourly.</li>
           <li>Organized raw coordinate tracking, event data and ML inputs/outputs in a Medallion architecture, shaped for SQL analysts and web apps.</li>
-          <li>Orchestrated file and API ingestion into scheduled Airflow pipelines on Astronomer, with explicit dependencies, failover, logging and alerting.</li>
-          <li>Implemented Change Data Capture with algorithm versioning in control tables, and schema-change alerts in Sigma BI and Microsoft Teams.</li>
-          <li>Integrated ML inference pipelines: MLflow experiments with S3 artifacts, custom RBAC, and extraction from wide model-output tables.</li>
+          <li>Shipped an MLflow-integrated inference package with model versioning, registered model metadata and synthetic-data unit tests.</li>
         </ul>
         <h4>Analytics apps &amp; platform</h4>
         <ul>
-          <li><b>Cut dashboard load times from minutes to milliseconds</b> with lazy loading and caching.</li>
+          <li><b>Cut dashboard queries from minutes to sub-second</b> by materializing heavy Snowflake views into Airflow-refreshed tables; 12× faster on converted datasets.</li>
           <li>Designed analytical dashboards with Product, from requirements through user testing.</li>
           <li>Extended BI tools with React + FastAPI embeds and plugins; wrote QA tests with Selenium and unittest.</li>
-          <li>Migrated on-prem VM apps to containerized cloud services; sized compute, managed privileges, and tracked usage and cost.</li>
+          <li>Containerized 4 web apps for AWS ECS/ECR, adding Bitbucket Pipelines CI and commit-hash image tagging.</li>
+          <li>Wrote 100+ Vitest and pytest tests, and gated a Next.js analytics app's pull requests on them.</li>
         </ul>
         <h4>Team &amp; AI enablement</h4>
         <ul>
           <li>Wrote setup guides, hotfix runbooks, ERDs and notebooks that sped up onboarding and reviews.</li>
-          <li>Led discussions on LLM strategy and security, drove Copilot adoption, and built reusable AI processes for the team.</li>
+          <li>Built a formatted knowledge base cataloging 300+ Snowflake tables, plus 12 reusable Copilot workflows.</li>
         </ul>
       </div>
     </div>
